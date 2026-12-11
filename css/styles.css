@@ -1363,6 +1363,9 @@ a[aria-disabled="true"] {
   pointer-events: none;
 }
 
+/* footer tiles keep the hover lift; with no href they still go nowhere */
+.tile[aria-disabled="true"] { pointer-events: auto; }
+
 .form-note {
   margin: 12px auto 0;
   font-family: var(--font-sans);
