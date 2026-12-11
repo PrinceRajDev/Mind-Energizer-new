@@ -230,8 +230,9 @@ a { color: inherit; text-decoration: none; }
 .cover-title {
   font-family: var(--font-serif);
   font-weight: 700;
-  font-size: 2.05rem;
+  font-size: 1.85rem;   /* "of Identity" must fit the 176px inside the 220px cover */
   line-height: 1.12;
+  white-space: nowrap;
   color: var(--cover-accent);
 }
 
