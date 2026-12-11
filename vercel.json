@@ -1,4 +1,10 @@
 {
+  "redirects": [
+    { "source": "/courses", "destination": "/work-with-me/", "permanent": false },
+    { "source": "/courses/", "destination": "/work-with-me/", "permanent": false },
+    { "source": "/programs", "destination": "/work-with-me/", "permanent": false },
+    { "source": "/programs/", "destination": "/work-with-me/", "permanent": false }
+  ],
   "headers": [
     {
       "source": "/(.*)",
