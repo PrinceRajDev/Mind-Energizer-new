@@ -1636,3 +1636,161 @@ a[aria-disabled="true"] {
   .hcard, .hcard .mini-cover, .hcard .mini-journal, .hcard-go, .hcard-go svg { transition: none; }
   .hcard:hover, .hcard:hover .mini-cover, .hcard:hover .mini-journal, .hcard:hover .hcard-go svg { transform: none; }
 }
+
+/* =========================================================
+   90-Day page: "Who is this for?" and "What is included?"
+   Editorial lists with hairline rules, no boxed cards.
+   ========================================================= */
+
+/* short gold rule under the section headings */
+.lp-rule {
+  display: block;
+  width: 56px;
+  height: 2px;
+  margin: 22px 0 0;
+  background: var(--gold-deep);
+}
+
+/* temporary placeholders: clearly marked, easy to replace */
+.pending-tag {
+  display: inline-block;
+  margin-top: 22px;
+  padding: 4px 10px;
+  border: 1px dashed #cdbf9f;
+  border-radius: 999px;
+  font: 500 0.75rem/1.4 var(--font-sans);
+  letter-spacing: 0.06em;
+  color: var(--cover-accent);
+  background: rgba(255, 255, 255, 0.6);
+}
+.pending-text {
+  color: var(--muted);
+  font-style: italic;
+  text-decoration: underline dashed #d3c6a8;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 6px;
+}
+
+/* ---- Who is this for? ---- */
+.who {
+  padding: 112px 0;
+  background: var(--bg-warm);
+}
+.who-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr);
+  gap: 80px;
+  align-items: start;
+}
+.who-head { position: sticky; top: 40px; }
+.who-intro {
+  margin: 26px 0 0;
+  max-width: 34ch;
+  font-family: var(--font-serif);
+  font-size: 1.05rem;
+  line-height: 1.75;
+}
+.who-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  border-top: 1px solid #ddd4c4;
+}
+.who-row {
+  display: grid;
+  grid-template-columns: 28px 1fr;
+  align-items: baseline;
+  gap: 18px;
+  padding: 30px 0;
+  border-bottom: 1px solid #ddd4c4;
+}
+.who-row p {
+  margin: 0;
+  font-family: var(--font-serif);
+  font-size: clamp(1.05rem, 1.6vw, 1.25rem);
+  line-height: 1.6;
+}
+/* small gold diamond marker (not a number: the points are not a sequence) */
+.who-mark {
+  width: 9px;
+  height: 9px;
+  margin-left: 4px;
+  background: var(--gold-deep);
+  transform: rotate(45deg) translateY(-2px);
+}
+
+/* ---- What is included? ---- */
+.included {
+  padding: 112px 0 120px;
+}
+.included-head {
+  max-width: 640px;
+  margin: 0 auto 64px;
+  text-align: center;
+}
+.included-head .lp-rule { margin-inline: auto; }
+.inc-list {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  column-gap: 88px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.inc-item {
+  position: relative;
+  padding: 36px 0 36px 64px;
+  border-top: 1px solid var(--line);
+}
+.inc-item:nth-last-child(-n + 2) { border-bottom: 1px solid var(--line); }
+/* fine gold ring marker beside each inclusion */
+.inc-mark {
+  position: absolute;
+  left: 0;
+  top: 38px;
+  width: 36px;
+  height: 36px;
+  border: 1px solid var(--gold-deep);
+  border-radius: 50%;
+}
+.inc-mark::after {
+  content: "";
+  position: absolute;
+  inset: 11px;
+  border-radius: 50%;
+  background: var(--gold);
+}
+.inc-title {
+  margin: 0 0 10px;
+  font-family: var(--font-sans);
+  font-weight: 500;
+  font-size: 1.25rem;
+  line-height: 1.35;
+}
+.inc-desc {
+  margin: 0;
+  font-family: var(--font-serif);
+  font-size: 1rem;
+  line-height: 1.7;
+}
+
+@media (max-width: 860px) {
+  .who { padding: 80px 0; }
+  .who-grid { grid-template-columns: 1fr; gap: 40px; }
+  .who-head { position: static; }
+  .included { padding: 80px 0 88px; }
+  .included-head { margin-bottom: 40px; }
+  .inc-list { grid-template-columns: 1fr; }
+  .inc-item:nth-last-child(-n + 2) { border-bottom: 0; }
+  .inc-item:last-child { border-bottom: 1px solid var(--line); }
+}
+
+@media (max-width: 560px) {
+  .who { padding: 64px 0; }
+  .who-row { grid-template-columns: 20px 1fr; gap: 12px; padding: 24px 0; }
+  .included { padding: 64px 0 72px; }
+  .inc-item { padding: 28px 0 28px 52px; }
+  .inc-mark { top: 30px; width: 30px; height: 30px; }
+  .inc-mark::after { inset: 9px; }
+  .inc-title { font-size: 1.12rem; }
+}
