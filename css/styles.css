@@ -715,7 +715,7 @@ a { color: inherit; text-decoration: none; }
 /* ---------------- 06 · Five visual boxes + footer ---------------- */
 
 .site-footer {
-  padding: 88px 0 56px;
+  padding: 56px 0;
   background: #0d0c0b;
   color: #f3efe8;
   text-align: center;
@@ -820,7 +820,7 @@ a { color: inherit; text-decoration: none; }
 .art-women         { background: #b8872a; color: #fff; }
 
 .footer-logo {
-  margin: 72px 0 0;
+  margin: 0;
   font-family: var(--font-sans);
   font-weight: 500;
   font-size: 0.95rem;
@@ -872,7 +872,7 @@ a { color: inherit; text-decoration: none; }
 
   .letter { padding: 72px 0; }
 
-  .site-footer { padding: 64px 0 44px; }
+  .site-footer { padding: 44px 0; }
   .tiles { grid-template-columns: repeat(3, 1fr); row-gap: 36px; }
   .mini-title { font-size: 0.85rem; }
   .mini-author { font-size: 0.6rem; }
@@ -1239,7 +1239,7 @@ a { color: inherit; text-decoration: none; }
   }
 }
 
-@media (max-width: 380px) {
+@media (max-width: 359px) {
   /* keep the label for screen readers, hide it visually on very small screens */
   .js .menu-toggle .menu-label {
     position: absolute;
@@ -1371,3 +1371,268 @@ a[aria-disabled="true"] {
   color: var(--muted);
 }
 .form-note:empty { display: none; }
+
+/* =========================================================
+   Five visual boxes: "How can I help?" (below the hero)
+   ========================================================= */
+
+.boxes {
+  --rose: #D9C5BD;
+  --burgundy: #800020;
+  --burgundy-deep: #5e0018;
+  position: relative;
+  padding: 92px 0 100px;
+  /* dusty rose with a soft lighter glow at the top */
+  background:
+    radial-gradient(ellipse 70% 60% at 50% 0%, rgba(255, 255, 255, 0.35), transparent 70%),
+    var(--rose);
+  text-align: center;
+}
+
+/* small tracked label with thin lines either side */
+.boxes-kicker {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 18px;
+  margin: 0 0 14px;
+  font-family: var(--font-sans);
+  font-weight: 600;
+  font-size: 0.88rem;
+  letter-spacing: 0.34em;
+  text-transform: uppercase;
+  color: #8a4f42;
+}
+.boxes-kicker::before,
+.boxes-kicker::after {
+  content: "";
+  width: clamp(40px, 12vw, 150px);
+  height: 1px;
+  background: rgba(138, 90, 76, 0.45);
+}
+
+.boxes-title {
+  margin: 0 0 56px;
+  font-family: var(--font-serif);
+  font-weight: 400;
+  font-size: clamp(2.2rem, 5vw, 3.6rem);
+  line-height: 1.1;
+  letter-spacing: -0.01em;
+  color: var(--ink);
+}
+.boxes-accent {
+  position: relative;
+  display: inline-block;
+  color: var(--burgundy);
+}
+/* thin curved underline under "help?" */
+.boxes-swash {
+  position: absolute;
+  left: -14%;
+  bottom: -0.32em;
+  width: 128%;
+  height: 0.3em;
+  overflow: visible;
+}
+.boxes-swash path {
+  fill: none;
+  stroke: #a0524a;
+  stroke-width: 2;
+  stroke-linecap: round;
+  vector-effect: non-scaling-stroke;
+}
+
+/* ---- cards ---- */
+.hcards {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 22px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.hcards > li { display: flex; }
+
+.hcard {
+  --card-top: #fff;
+  --card-bottom: #fff;
+  --card-ink: var(--ink);
+  position: relative;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  min-height: 380px;
+  padding: 28px 18px 0;
+  overflow: hidden;
+  border-radius: 20px;
+  border: 1px solid rgba(255, 255, 255, 0.7);
+  background: linear-gradient(180deg, var(--card-top) 0%, var(--card-bottom) 100%);
+  color: var(--card-ink);
+  text-decoration: none;
+  box-shadow:
+    0 1px 2px rgba(94, 0, 24, 0.06),
+    0 18px 36px -22px rgba(94, 0, 24, 0.35);
+  transition: transform 0.35s cubic-bezier(0.2, 0.7, 0.2, 1), box-shadow 0.35s ease;
+}
+.hcard:hover {
+  transform: translateY(-6px);
+  box-shadow:
+    0 2px 4px rgba(94, 0, 24, 0.08),
+    0 30px 50px -24px rgba(94, 0, 24, 0.45);
+}
+.hcard:focus-visible {
+  outline: 3px solid var(--burgundy);
+  outline-offset: 4px;
+}
+/* cards without a confirmed destination: hover only, no link */
+.hcard[aria-disabled="true"] { pointer-events: auto; cursor: default; }
+
+/* existing card colours, each fading slightly lighter towards the bottom */
+.hcard-book          { --card-top: #f6efe6; --card-bottom: #fbf7f2; }
+.hcard-journal       { --card-top: #c9845a; --card-bottom: #e7b9a0; }
+.hcard-courses       { --card-top: #f4c75a; --card-bottom: #fbe3a6; }
+.hcard-entrepreneurs { --card-top: #f7f4ef; --card-bottom: #fdfbf8; }
+.hcard-women         { --card-top: #b8872a; --card-bottom: #d9a945; --card-ink: #fff; }
+
+/* visual area: book mockups or line icons */
+.hcard-visual {
+  display: grid;
+  place-items: center;
+  width: 100%;
+}
+.hcard-book .hcard-visual,
+.hcard-journal .hcard-visual { height: 190px; }
+
+.hcard .mini-cover,
+.hcard .mini-journal {
+  width: auto;
+  height: 100%;
+  transition: transform 0.45s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+.hcard .mini-cover {
+  padding: 24px 12px 16px;
+  box-shadow: 0 14px 24px -10px rgba(29, 27, 25, 0.35), inset 5px 0 0 rgba(0, 0, 0, 0.04);
+}
+.hcard .mini-title  { font-size: 1rem; }
+.hcard .mini-author { font-size: 0.62rem; }
+.hcard .mini-journal { height: 88%; padding: 14px; box-shadow: inset 7px 0 0 #2c2824, 0 16px 26px -10px rgba(0, 0, 0, 0.5); }
+.hcard .mini-journal-title { font-size: 0.8rem; line-height: 1.35; }
+.hcard:hover .mini-cover,
+.hcard:hover .mini-journal { transform: translateY(-4px) rotate(-1.5deg); }
+
+/* line icons */
+.hcard-courses .hcard-visual,
+.hcard-entrepreneurs .hcard-visual,
+.hcard-women .hcard-visual { padding-top: 26px; }
+.hcard-visual svg {
+  fill: none;
+  stroke: #8a4a2e;
+  stroke-width: 1.3;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.hcard-women .hcard-visual svg { stroke: #fff; }
+
+.hcard-title {
+  margin-top: 18px;
+  font-family: var(--font-serif);
+  font-weight: 700;
+  font-size: 1.12rem;
+  line-height: 1.25;
+}
+/* icon cards: larger titles, centred in the card */
+.hcard-courses .hcard-title,
+.hcard-entrepreneurs .hcard-title,
+.hcard-women .hcard-title {
+  margin-top: 26px;
+  font-size: clamp(1.15rem, 1.6vw, 1.45rem);
+  line-height: 1.2;
+}
+
+/* curved bottom panel with a thin gold edge */
+.hcard-foot {
+  position: relative;
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  width: calc(100% + 36px);
+  height: 72px;
+  margin-top: auto;
+}
+.hcard-foot::before {
+  content: "";
+  position: absolute;
+  left: -10%;
+  right: -10%;
+  top: 23px;
+  height: 200px;
+  border-radius: 50%;
+  border-top: 1.5px solid rgba(196, 150, 58, 0.75);
+  background: rgba(255, 255, 255, 0.5);
+}
+.hcard-women .hcard-foot::before { background: rgba(255, 246, 228, 0.9); border-top-color: rgba(255, 255, 255, 0.9); }
+
+.hcard-go {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  place-items: center;
+  width: 46px;
+  height: 46px;
+  margin-top: 0;
+  border-radius: 50%;
+  background: var(--burgundy);
+  color: #fff;
+  box-shadow: 0 6px 14px -6px rgba(94, 0, 24, 0.6);
+  transition: background-color 0.25s ease, box-shadow 0.25s ease;
+}
+.hcard-go svg { transition: transform 0.25s ease; }
+.hcard:hover .hcard-go { background: var(--burgundy-deep); box-shadow: 0 10px 18px -6px rgba(94, 0, 24, 0.7); }
+.hcard:hover .hcard-go svg { transform: translateX(3px); }
+
+/* ---- responsive ---- */
+@media (max-width: 1024px) {
+  /* centre the last two cards on the second row */
+  .hcards { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+  .hcards > li { grid-column: span 2; }
+  .hcards > li:nth-child(4) { grid-column: 2 / span 2; }
+}
+
+@media (max-width: 640px) {
+  .boxes { padding: 64px 0 72px; }
+  .boxes-kicker { font-size: 0.72rem; letter-spacing: 0.26em; gap: 12px; }
+  .boxes-title { margin-bottom: 40px; }
+  .hcards { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+  .hcards > li,
+  .hcards > li:nth-child(4) { grid-column: auto; }
+  /* the fifth card sits centred under the others */
+  .hcards > li:last-child { grid-column: 1 / -1; justify-self: center; width: calc(50% - 7px); }
+  .hcard { min-height: 300px; padding: 20px 12px 0; border-radius: 18px; }
+  .hcard-book .hcard-visual,
+  .hcard-journal .hcard-visual { height: 140px; }
+  .hcard .mini-cover { padding: 18px 8px 12px; }
+  .hcard .mini-title { font-size: 0.8rem; }
+  .hcard .mini-author { font-size: 0.55rem; }
+  .hcard .mini-journal-title { font-size: 0.58rem; }
+  .hcard-visual svg { width: 44px; height: 44px; }
+  .hcard-courses .hcard-visual,
+  .hcard-entrepreneurs .hcard-visual,
+  .hcard-women .hcard-visual { padding-top: 18px; }
+  .hcard-title { font-size: 0.98rem; margin-top: 14px; }
+  .hcard-courses .hcard-title,
+  .hcard-entrepreneurs .hcard-title,
+  .hcard-women .hcard-title { font-size: 1.1rem; margin-top: 18px; }
+  .hcard-foot { width: calc(100% + 24px); height: 64px; }
+  .hcard-go { width: 40px; height: 40px; }
+}
+
+@media (max-width: 359px) {
+  .hcards { grid-template-columns: 1fr; }
+  .hcards > li:last-child { width: auto; justify-self: stretch; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hcard, .hcard .mini-cover, .hcard .mini-journal, .hcard-go, .hcard-go svg { transition: none; }
+  .hcard:hover, .hcard:hover .mini-cover, .hcard:hover .mini-journal, .hcard:hover .hcard-go svg { transform: none; }
+}
