@@ -9,7 +9,7 @@
   var selector =
     '.v2-meet-grid > *, .v2-reads, .course-grid > *, .boxes .hcards, .v2-offer-grid > *, .letter-inner, ' +
     '.book-row-inner > *, .article-list, .about-grid > *, .who-grid > *, .inc-list, .offer-grid > *, ' +
-    '.lp-cta .container, .lp-body .container, .lp-split > *, .af-layout > *, .articles-subscribe .container';
+    '.lp-cta .container, .lp-body .container, .coach-story .container, .lp-split > *, .af-layout > *, .articles-subscribe .container';
 
   var fired = false;
   var hidden = [];
