@@ -5,7 +5,9 @@
     { "source": "/programs", "destination": "/work-with-me/", "permanent": false },
     { "source": "/programs/", "destination": "/work-with-me/", "permanent": false },
     { "source": "/resources", "destination": "/reader-bonuses/", "permanent": false },
-    { "source": "/resources/", "destination": "/reader-bonuses/", "permanent": false }
+    { "source": "/resources/", "destination": "/reader-bonuses/", "permanent": false },
+    { "source": "/the-law-of-identity", "destination": "/free-chapter/", "permanent": false },
+    { "source": "/the-law-of-identity/", "destination": "/free-chapter/", "permanent": false }
   ],
   "headers": [
     {
