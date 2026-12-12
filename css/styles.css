@@ -3155,9 +3155,10 @@ main section:not(.hero) .signup button:hover::after,
   color: var(--ink-soft);
 }
 
-/* the sign-up card: fixed in place, with a 14-day strip on top */
+/* the sign-up card: centred against the text column, with a 14-day strip on top */
 .course-page .course-card {
   position: relative;
+  align-self: center;
   padding: 40px 40px 36px;
   border: 1px solid var(--line);
   border-top: 3px solid var(--gold-deep);
