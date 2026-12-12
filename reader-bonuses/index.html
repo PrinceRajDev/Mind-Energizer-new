@@ -21,13 +21,29 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Jost:wght@400;500;600&family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="../css/styles.css">
+  <script>document.documentElement.classList.add("js")</script>
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
 
-  <header class="site-header lp-header">
+  <header class="site-header">
     <div class="container header-inner">
       <a class="logo" href="../">Manpreet Kaur</a>
+      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="main-nav">
+        <span class="menu-label">Menu</span>
+        <span class="menu-icon" aria-hidden="true"></span>
+      </button>
+
+      <nav class="main-nav" id="main-nav" aria-label="Main">
+        <ul>
+          <li><a href="../books/">Books</a></li>
+          <li><a href="../work-with-me/">Work with me</a></li>
+          <li><a href="../90-day-identity-breakthrough/">Coaching</a></li>
+          <li><a href="../identity-cheat-code/">Free Course</a></li>
+          <li><a href="../articles/">The Letter</a></li>
+        </ul>
+      </nav>
+
       <a class="header-about" href="../about/">About</a>
     </div>
   </header>
@@ -58,6 +74,7 @@
       <p class="footer-brand">Mind Energizer®</p>
     </div>
   </footer>
+  <script src="../js/menu.js" defer></script>
   <script src="../js/reveal.js" defer></script>
 </body>
 </html>
