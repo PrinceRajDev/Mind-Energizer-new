@@ -3073,3 +3073,116 @@ main section:not(.hero) .signup button:hover::after,
 @media (max-width: 560px) {
   .coach-actions .btn { width: 100%; text-align: center; }
 }
+
+/* =========================================================
+   Free Course page (Identity Cheat Code)
+   ========================================================= */
+.course-page { padding: 88px 0 112px; }
+.course-page .course-grid {
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+  gap: 80px;
+}
+.course-page .eyebrow { margin-bottom: 18px; }
+.course-page .lp-title {
+  margin: 0;
+  text-align: left;
+  font-weight: 500;
+  font-size: clamp(2.5rem, 5vw, 3.8rem);
+  line-height: 1.05;
+  letter-spacing: -0.015em;
+}
+.course-page .lp-title::after {
+  content: "";
+  display: block;
+  width: 64px;
+  height: 10px;
+  margin-top: 24px;
+  background: var(--v2-ornament) left center / contain no-repeat;
+}
+
+/* "14 Days. 7 Case Studies." as two quiet chips above the line */
+.course-page .course-tagline {
+  margin-top: 28px;
+  font-size: clamp(1.25rem, 2vw, 1.45rem);
+  line-height: 1.45;
+  max-width: 30ch;
+}
+.course-facts { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 16px; }
+.course-facts span {
+  padding: 7px 16px;
+  border: 1px solid #e2d3b0;
+  border-radius: 999px;
+  background: #fff;
+  font-size: 0.95rem;
+  font-weight: 500;
+  color: var(--cover-accent);
+}
+.course-page .course-intro {
+  margin-top: 18px;
+  max-width: 52ch;
+  font-family: var(--font-serif);
+  line-height: 1.85;
+}
+
+/* the three points as ruled rows */
+.course-page .checklist { margin-top: 44px; gap: 0; border-top: 1px solid var(--line); }
+.course-page .checklist li {
+  padding: 24px 0 24px 52px;
+  border-bottom: 1px solid var(--line);
+}
+.course-page .checklist li::before {
+  top: 26px;
+  width: 30px;
+  height: 30px;
+  background:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M5.5 10.5l3 3 6-6.5' fill='none' stroke='%23b8872a' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E")
+    center / 20px no-repeat,
+    #fff;
+  box-shadow: inset 0 0 0 1px #e2d3b0;
+}
+.course-page .checklist strong {
+  display: block;
+  margin-bottom: 6px;
+  font-family: var(--font-sans);
+  font-weight: 500;
+  font-size: 1.12rem;
+}
+.course-page .checklist em {
+  font-family: var(--font-serif);
+  font-style: normal;
+  font-size: 0.98rem;
+  line-height: 1.8;
+  color: var(--ink-soft);
+}
+
+/* the sign-up card: stays in view, with a 14-day strip on top */
+.course-page .course-card {
+  position: sticky;
+  top: 32px;
+  padding: 40px 40px 36px;
+  border: 1px solid var(--line);
+  border-top: 3px solid var(--gold-deep);
+  border-radius: 6px;
+  box-shadow: 0 30px 60px -40px rgba(29, 27, 25, 0.45);
+}
+.course-page .course-card::after { display: none; }
+.course-days { margin-bottom: 30px; }
+.course-days-bar { display: grid; grid-template-columns: repeat(14, 1fr); gap: 5px; }
+.course-days-bar span { height: 6px; border-radius: 3px; background: #ece5d7; }
+.course-days-bar .is-first { background: var(--gold-deep); }
+.course-days-ends {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 10px;
+  font-family: var(--font-sans);
+  font-size: 0.8rem;
+  color: var(--muted);
+}
+.course-days-ends span:first-child { color: var(--cover-accent); font-weight: 500; }
+.course-page .course-card-title { font-size: 1.55rem; }
+
+@media (max-width: 860px) {
+  .course-page { padding: 56px 0 72px; }
+  .course-page .course-grid { grid-template-columns: 1fr; gap: 48px; }
+  .course-page .course-card { position: static; padding: 32px 22px 28px; }
+}
