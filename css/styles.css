@@ -2909,19 +2909,28 @@ main section:not(.hero) .signup input:focus-visible {
 .v2-reads-list .text-link { font-size: 1.2rem; }
 .v2-reads-list .read-tag { order: -1; color: var(--cover-accent); }
 
-/* ---------- 5. the letter as airmail: a gold-striped edge ---------- */
+/* ---------- 5. the letter: a plain white card, one fine line,
+   a short gold rule at the top ---------- */
 .letter-inner,
 .articles-subscribe .container {
-  border: 8px solid transparent;
-  background:
-    linear-gradient(#fff, #fff) padding-box,
-    repeating-linear-gradient(135deg,
-      var(--gold) 0 14px, #fff 14px 22px,
-      var(--cover-accent) 22px 36px, #fff 36px 44px) border-box;
+  border: 1px solid var(--line);
+  background: #fff;
+  box-shadow: 0 24px 48px -36px rgba(29, 27, 25, 0.35);
 }
 .letter-inner::after,
-.articles-subscribe .container::after { inset: 10px; }
-.letter-icon { top: -50px; }
+.articles-subscribe .container::after { display: none; }
+.letter-inner::before,
+.articles-subscribe .container::before {
+  content: "";
+  position: absolute;
+  top: -1px;
+  left: 50%;
+  width: 120px;
+  height: 2px;
+  background: var(--gold-deep);
+  transform: translateX(-50%);
+}
+.letter-icon { top: -42px; box-shadow: 0 0 0 1px var(--line), 0 0 0 10px var(--bg-warm); }
 
 /* ---------- 6. buttons: a soft shine crosses on hover ---------- */
 main .btn,
