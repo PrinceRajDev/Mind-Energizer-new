@@ -2793,30 +2793,11 @@ main section:not(.hero) .signup input:focus-visible {
    v2.3: bolder, more memorable, same original colours
    ========================================================= */
 
-/* ---------- 1. bookplate page headers: the title sits in a
-   framed plate with gold corner marks, like a book's ex-libris ---------- */
-.books-intro .container,
-.articles-intro .container,
-.lp-hero .lp-center {
-  position: relative;
-  max-width: 820px;
-  padding: 64px 48px 56px;
-  background:
-    linear-gradient(var(--gold-deep), var(--gold-deep)) top left / 34px 1px,
-    linear-gradient(var(--gold-deep), var(--gold-deep)) top left / 1px 34px,
-    linear-gradient(var(--gold-deep), var(--gold-deep)) top right / 34px 1px,
-    linear-gradient(var(--gold-deep), var(--gold-deep)) top right / 1px 34px,
-    linear-gradient(var(--gold-deep), var(--gold-deep)) bottom left / 34px 1px,
-    linear-gradient(var(--gold-deep), var(--gold-deep)) bottom left / 1px 34px,
-    linear-gradient(var(--gold-deep), var(--gold-deep)) bottom right / 34px 1px,
-    linear-gradient(var(--gold-deep), var(--gold-deep)) bottom right / 1px 34px,
-    #fff;
-  background-repeat: no-repeat;
-  box-shadow: var(--v2-shadow);
-}
+/* ---------- 1. page headers: clean beige band, big title,
+   gold diamond underneath (no plate, no corner marks) ---------- */
 .books-intro,
 .articles-intro,
-.lp-hero:has(.lp-center) { padding: 72px 0 88px; }
+.lp-hero:has(.lp-center) { padding: 96px 0 88px; }
 .books-intro .lp-title,
 .articles-intro .lp-title,
 .lp-center .lp-title { font-size: clamp(2.4rem, 5vw, 3.6rem); }
@@ -2987,9 +2968,9 @@ main section:not(.hero) .signup button:hover::after,
 .v2-reveal.is-in { opacity: 1; transform: none; }
 
 @media (max-width: 860px) {
-  .books-intro .container,
-  .articles-intro .container,
-  .lp-hero .lp-center { margin-inline: 16px; width: auto; padding: 48px 22px 44px; }
+  .books-intro,
+  .articles-intro,
+  .lp-hero:has(.lp-center) { padding: 64px 0 56px; }
   .v2-reads-list { gap: 16px; }
   .v2-reads-list li { padding: 26px 22px; }
   .v2-offer-body { padding: 32px 24px; margin-right: 24px; }
