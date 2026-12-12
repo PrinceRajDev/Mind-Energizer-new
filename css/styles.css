@@ -2330,3 +2330,662 @@ a[aria-disabled="true"] {
   .af-submit, .af-submit svg { transition: none; }
   .af-submit:hover, .af-submit:hover svg { transform: none; }
 }
+
+/* =========================================================
+   Premium layer: original colours only, creativity in layout.
+   Builds on the rules above. The homepage hero is untouched.
+
+   Colours used are only the site's own tokens:
+   white, --bg-warm, --ink, --ink-soft, --muted, --line,
+   --gold, --gold-deep, --cover-accent, #efe9de, footer #0d0c0b.
+
+   Layout ideas (James Clear, Marisa Peer and Ram Verma as
+   inspiration, none copied):
+   - a thin gold reading line that fills as you scroll
+   - an offset gold frame behind the photo, with a sign-off
+   - a big outlined "90" behind the 90-Day headline
+   - the letter as a framed card, its envelope sitting on the edge
+   - books standing on a soft shelf shadow, rows zig-zagging
+   - a small gold diamond under every page title
+   ========================================================= */
+
+:root {
+  --v2-frame: rgba(184, 135, 42, 0.34);
+  --v2-radius: 4px;
+  --v2-shadow: 0 1px 1px rgba(29, 27, 25, 0.04), 0 22px 44px -30px rgba(29, 27, 25, 0.5);
+  --v2-ornament: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 10'%3E%3Cpath d='M0 5h24M40 5h24' stroke='%23d9a92f' stroke-width='1'/%3E%3Cpath d='M32 1.5l3.5 3.5L32 8.5 28.5 5z' fill='%23d9a92f'/%3E%3C/svg%3E");
+}
+
+/* ---------- reading line: fills left to right as the page scrolls ---------- */
+@supports (animation-timeline: scroll()) {
+  body::before {
+    content: "";
+    position: fixed;
+    inset: 0 0 auto 0;
+    z-index: 100;
+    height: 2px;
+    background: var(--gold-deep);
+    transform-origin: 0 50%;
+    transform: scaleX(0);
+    animation: v2-read linear both;
+    animation-timeline: scroll(root);
+    pointer-events: none;
+  }
+  @keyframes v2-read { to { transform: scaleX(1); } }
+}
+
+/* ---------- header: gold underline draws in on hover ---------- */
+.main-nav a {
+  background: linear-gradient(var(--gold-deep), var(--gold-deep)) 0 100% / 0 1px no-repeat;
+  transition: background-size 0.25s ease;
+}
+.main-nav a:hover { background-size: 100% 1px; }
+
+/* ---------- buttons and forms ---------- */
+main .btn {
+  border-radius: var(--v2-radius);
+  padding: 16px 26px;
+  font-weight: 500;
+  letter-spacing: 0.01em;
+  transition: background 0.2s ease, transform 0.2s ease;
+}
+main .btn:hover { transform: translateY(-1px); }
+
+main section:not(.hero) .signup input,
+.af-field input,
+.af-field textarea { border-radius: var(--v2-radius); }
+main section:not(.hero) .signup input { height: 54px; border: 1px solid #d9cfbd; }
+main section:not(.hero) .signup button { height: 54px; border-radius: var(--v2-radius); font-weight: 600; }
+main section:not(.hero) .signup input:focus-visible {
+  outline: none;
+  border-color: var(--gold-deep);
+  box-shadow: 0 0 0 3px rgba(217, 169, 47, 0.25);
+}
+
+/* ---------- the inset frame, on every image area ---------- */
+.photo-placeholder,
+.cover-placeholder,
+.book-art,
+.program-art,
+.tile-art.art-journal {
+  position: relative;
+  border-radius: 10px;
+  border: 0;
+  box-shadow: var(--v2-shadow);
+}
+.photo-placeholder::after,
+.cover-placeholder::after,
+.book-art::after,
+.program-art::after,
+.tile-art.art-journal::after {
+  content: "";
+  position: absolute;
+  inset: 12px;
+  border: 1px solid var(--v2-frame);
+  border-radius: 6px;
+  pointer-events: none;
+}
+.art-journal::after { border-color: rgba(255, 255, 255, 0.5); }
+.program-art.art-course::after { border-color: rgba(29, 27, 25, 0.18); }
+
+.photo-placeholder,
+.cover-placeholder {
+  font: 500 0.8rem/1.6 var(--font-sans);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.placeholder {
+  border: 1px dashed rgba(184, 135, 42, 0.45);
+  border-radius: var(--v2-radius);
+  background: #fbf9f5;
+  font-style: italic;
+}
+
+/* ---------- page headers: gold diamond under the title ---------- */
+.books-intro .lp-title,
+.articles-intro .lp-title,
+.lp-hero:has(.lp-center) .lp-title,
+.about-text .lp-title { font-weight: 500; letter-spacing: -0.015em; }
+.books-intro .lp-title::after,
+.articles-intro .lp-title::after,
+.lp-center .lp-title::after,
+.about-text .lp-title::after {
+  content: "";
+  display: block;
+  width: 64px;
+  height: 10px;
+  margin: 24px auto 0;
+  background: var(--v2-ornament) center / contain no-repeat;
+}
+.about-text .lp-title::after { margin-left: 0; }
+.books-intro { padding: 88px 0 72px; }
+
+/* ---------- Meet Manpreet / About: offset frame + sign-off ---------- */
+.photo-placeholder {
+  box-shadow:
+    18px 18px 0 -1px var(--v2-behind, #fff),
+    18px 18px 0 0 var(--gold-deep),
+    0 22px 44px -30px rgba(29, 27, 25, 0.5);
+}
+.about-page { --v2-behind: var(--bg-warm); }
+.v2-meet-text .signature,
+.about-text .signature {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: 1.15rem;
+  letter-spacing: 0;
+  text-transform: none;
+  color: var(--ink);
+}
+.v2-meet-text .signature::before,
+.about-text .signature::before {
+  content: "";
+  width: 32px;
+  height: 1px;
+  background: var(--gold-deep);
+}
+
+.v2-h2 {
+  margin: 0;
+  font-family: var(--font-sans);
+  font-weight: 500;
+  font-size: clamp(2rem, 3.6vw, 2.75rem);
+  line-height: 1.15;
+  letter-spacing: -0.01em;
+}
+.v2-meet { padding: 112px 0 96px; background: #fff; }
+.v2-meet-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+  gap: 80px;
+  align-items: center;
+}
+.v2-photo { margin: 0; }
+.v2-photo .photo-placeholder { max-width: 400px; margin: 0; }
+.v2-meet-text p {
+  margin: 22px 0 0;
+  max-width: 54ch;
+  font-family: var(--font-serif);
+  font-size: 1.02rem;
+  line-height: 1.8;
+  color: var(--ink-soft);
+}
+.v2-meet-text .signature { margin-top: 28px; }
+.about-page { padding: 104px 0 112px; }
+.about-grid { gap: 88px; align-items: center; }
+.about-text p:not(.eyebrow):not(.signature) { line-height: 1.85; }
+
+/* ---------- featured reads: underline grows on hover ---------- */
+.v2-reads { margin-top: 96px; }
+.v2-reads-title {
+  margin: 0 0 8px;
+  font: 500 0.82rem/1.4 var(--font-sans);
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--cover-accent);
+}
+.v2-reads-list {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 40px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.v2-reads-list li {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding-top: 22px;
+  border-top: 1px solid var(--line);
+  transition: border-color 0.25s ease;
+}
+.v2-reads-list li:hover { border-top-color: var(--gold-deep); }
+.v2-reads-list .text-link {
+  font-family: var(--font-serif);
+  font-size: 1.12rem;
+  line-height: 1.5;
+  color: var(--ink);
+}
+.v2-reads-list .read-tag { margin: 0; }
+.v2-reads-list .text-link,
+.article-title a {
+  background: linear-gradient(currentColor, currentColor) 0 100% / 0 1px no-repeat;
+  transition: background-size 0.3s ease;
+}
+.v2-reads-list li:hover .text-link,
+.article-item:hover .article-title a { background-size: 100% 1px; }
+
+/* ---------- homepage 90-Day: big outlined "90" behind the headline ---------- */
+.v2-offer { padding: 120px 0; background: var(--bg-warm); border-top: 1px solid var(--line); overflow: hidden; }
+.v2-offer-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 88px;
+  align-items: start;
+}
+.v2-offer-head { position: relative; }
+.v2-offer-head::before,
+.lp-cta .container::before {
+  content: "90" / "";
+  position: absolute;
+  z-index: 0;
+  font: 400 clamp(12rem, 22vw, 19rem)/0.8 var(--font-serif);
+  color: transparent;
+  -webkit-text-stroke: 1.5px rgba(184, 135, 42, 0.42);
+  pointer-events: none;
+  user-select: none;
+}
+.v2-offer-head::before { top: -54px; left: -18px; }
+.v2-offer-head > * { position: relative; z-index: 1; }
+.v2-offer-title {
+  margin: 0;
+  font-family: var(--font-sans);
+  font-weight: 500;
+  font-size: clamp(2.1rem, 3.8vw, 3rem);
+  line-height: 1.12;
+  letter-spacing: -0.015em;
+  text-wrap: balance;
+}
+.v2-offer-sub {
+  margin: 24px 0 32px;
+  max-width: 40ch;
+  font-size: 1.12rem;
+  line-height: 1.6;
+  color: var(--ink);
+}
+.v2-offer-body { padding: 6px 0 0 48px; border-left: 1px solid #e3dccf; }
+.v2-offer-body p {
+  margin: 0 0 22px;
+  font-family: var(--font-serif);
+  font-size: 1.05rem;
+  line-height: 1.85;
+  color: var(--ink-soft);
+}
+.v2-offer-body p:last-child { margin-bottom: 0; }
+
+/* 90-Day page: the same "90" behind the Apply band */
+.lp-cta { padding: 112px 0; border-top: 1px solid var(--line); overflow: hidden; }
+.lp-cta .container { position: relative; }
+.lp-cta .container::before { left: 50%; top: 50%; transform: translate(-50%, -50%); }
+.lp-cta .container > * { position: relative; z-index: 1; }
+.lp-cta .section-title::after {
+  content: "";
+  display: block;
+  width: 64px;
+  height: 10px;
+  margin: 22px auto 30px;
+  background: var(--v2-ornament) center / contain no-repeat;
+}
+.lp-cta .btn { padding-inline: 44px; }
+
+/* ---------- the letter: framed card, envelope on its top edge ---------- */
+.letter,
+.articles-subscribe { background: var(--bg-warm); border: 0; padding: 128px 0 112px; }
+.letter-inner,
+.articles-subscribe .container {
+  position: relative;
+  max-width: 780px;
+  padding: 72px 64px 64px;
+  background: #fff;
+  border-radius: 10px;
+  box-shadow: var(--v2-shadow);
+}
+.letter-inner::after,
+.articles-subscribe .container::after {
+  content: "";
+  position: absolute;
+  inset: 14px;
+  border: 1px solid var(--v2-frame);
+  border-radius: 6px;
+  pointer-events: none;
+}
+.letter-icon {
+  position: absolute;
+  top: -42px;
+  left: 50%;
+  z-index: 2;
+  margin: 0;
+  transform: translateX(-50%);
+  background: #fff;
+  box-shadow: 0 0 0 1px var(--line), 0 0 0 8px var(--bg-warm);
+}
+.letter-inner > *:not(.letter-icon),
+.articles-subscribe .container > * { position: relative; z-index: 1; }
+.letter-inner .section-title { margin-top: 18px; }
+.letter .signup,
+.articles-subscribe .signup { margin-inline: auto; }
+
+/* ---------- Books and Work with me: zig-zag rows on a shelf ---------- */
+.book-row { border-bottom: 1px solid var(--line); }
+.book-row:nth-child(even) { background: var(--bg-warm); }
+.book-row-inner { gap: 88px; padding-block: 96px; }
+@media (min-width: 861px) {
+  .book-row:nth-child(even) .book-row-inner { grid-template-columns: minmax(0, 1fr) 300px; }
+  .book-row:nth-child(even) .book-row-inner > :first-child { order: 2; }
+}
+@media (min-width: 861px) and (max-width: 1024px) {
+  .book-row-inner { gap: 56px; }
+  .book-row:nth-child(even) .book-row-inner { grid-template-columns: minmax(0, 1fr) 240px; }
+}
+/* soft shelf shadow under each cover */
+.book-art,
+.program-art,
+.book-row .cover-placeholder {
+  box-shadow: 0 1px 1px rgba(29, 27, 25, 0.04), 0 30px 40px -28px rgba(29, 27, 25, 0.55);
+}
+.book-art::before,
+.program-art::before,
+.book-row .cover-placeholder::before {
+  content: "";
+  position: absolute;
+  left: 8%;
+  right: 8%;
+  bottom: -26px;
+  height: 14px;
+  border-radius: 50%;
+  background: radial-gradient(closest-side, rgba(29, 27, 25, 0.16), transparent);
+  pointer-events: none;
+}
+.book-info .section-title { font-weight: 500; letter-spacing: -0.01em; }
+.book-meta { font-size: 1.05rem; color: var(--ink); }
+.book-info p:not(.eyebrow):not(.book-meta):not(.placeholder) { line-height: 1.85; }
+
+/* ---------- Articles: tag column, title, link; row lights up on hover ---------- */
+.articles .container { max-width: 960px; }
+.article-list { border-top: 1px solid var(--line); }
+.article-item {
+  display: grid;
+  grid-template-columns: 200px minmax(0, 1fr) auto;
+  gap: 32px;
+  align-items: baseline;
+  padding: 34px 20px;
+  margin-inline: -20px;
+  transition: background 0.25s ease;
+}
+.article-item:hover { background: var(--bg-warm); }
+.article-item .read-tag { margin: 0; }
+.article-title { margin: 0; font-family: var(--font-serif); font-weight: 400; line-height: 1.45; }
+.article-item .text-link { margin: 0; white-space: nowrap; }
+
+/* ---------- Identity Cheat Code page ---------- */
+.course:not(.course-home) .course-card {
+  border-radius: 10px;
+  border: 0;
+  border-top: 2px solid var(--gold-deep);
+  box-shadow: var(--v2-shadow);
+}
+
+/* ---------- 90-Day page card ---------- */
+.offer-visual .offer-card { border-radius: 10px; box-shadow: var(--v2-shadow); }
+.offer-visual .offer-card::after {
+  content: "";
+  position: absolute;
+  inset: 12px;
+  border: 1px solid var(--v2-frame);
+  border-radius: 6px;
+  pointer-events: none;
+}
+
+/* ---------- Journal and Reader Bonuses ---------- */
+.lp-body { padding: 88px 0 104px; }
+.lp-body .placeholder + .placeholder { margin-top: 14px; }
+
+/* ---------- footer: same colour, now with the site links ---------- */
+.v2-footer-nav ul {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px 32px;
+  margin: 28px 0 0;
+  padding: 26px 0 0;
+  list-style: none;
+  border-top: 1px solid rgba(243, 239, 232, 0.12);
+}
+.v2-footer-nav a {
+  font-size: 0.92rem;
+  color: rgba(243, 239, 232, 0.7);
+  transition: color 0.2s ease;
+}
+.v2-footer-nav a:hover { color: var(--gold); }
+
+/* ---------- responsive ---------- */
+@media (max-width: 860px) {
+  .v2-meet { padding: 72px 0 64px; }
+  .v2-meet-grid { grid-template-columns: 1fr; gap: 48px; }
+  .v2-photo .photo-placeholder { max-width: 340px; margin: 0 auto; transform: translateX(-9px); }
+  .about-page .photo-placeholder { max-width: 340px; transform: translateX(-9px); }
+  .v2-reads { margin-top: 64px; }
+  .v2-reads-list { grid-template-columns: 1fr; gap: 0; }
+  .v2-reads-list li { padding: 20px 0; }
+  .v2-offer { padding: 80px 0; }
+  .v2-offer-grid { grid-template-columns: 1fr; gap: 36px; }
+  .v2-offer-head::before { top: -40px; font-size: 11rem; }
+  .v2-offer-body { border-left: 0; padding: 28px 0 0; border-top: 1px solid #e3dccf; }
+  .about-page { padding: 64px 0 80px; }
+  .about-grid { gap: 48px; }
+  .book-row-inner { gap: 44px; padding-block: 64px; }
+  .books-intro { padding: 64px 0 52px; }
+  .article-item { grid-template-columns: 1fr; gap: 10px; padding: 26px 16px; margin-inline: -16px; }
+  .letter,
+  .articles-subscribe { padding: 104px 0 72px; }
+  .letter-inner,
+  .articles-subscribe .container { padding: 64px 24px 48px; margin-inline: 16px; width: auto; }
+}
+@media (max-width: 560px) {
+  main section:not(.hero) .signup:not(.signup-stacked) { flex-direction: column; }
+  main section:not(.hero) .signup input { border-right: 1px solid #d9cfbd; }
+}
+@media (prefers-reduced-motion: reduce) {
+  main .btn, .main-nav a, .v2-reads-list .text-link, .article-title a, .article-item { transition: none; }
+  main .btn:hover { transform: none; }
+  body::before { display: none; }
+}
+
+/* =========================================================
+   v2.3: bolder, more memorable, same original colours
+   ========================================================= */
+
+/* ---------- 1. bookplate page headers: the title sits in a
+   framed plate with gold corner marks, like a book's ex-libris ---------- */
+.books-intro .container,
+.articles-intro .container,
+.lp-hero .lp-center {
+  position: relative;
+  max-width: 820px;
+  padding: 64px 48px 56px;
+  background:
+    linear-gradient(var(--gold-deep), var(--gold-deep)) top left / 34px 1px,
+    linear-gradient(var(--gold-deep), var(--gold-deep)) top left / 1px 34px,
+    linear-gradient(var(--gold-deep), var(--gold-deep)) top right / 34px 1px,
+    linear-gradient(var(--gold-deep), var(--gold-deep)) top right / 1px 34px,
+    linear-gradient(var(--gold-deep), var(--gold-deep)) bottom left / 34px 1px,
+    linear-gradient(var(--gold-deep), var(--gold-deep)) bottom left / 1px 34px,
+    linear-gradient(var(--gold-deep), var(--gold-deep)) bottom right / 34px 1px,
+    linear-gradient(var(--gold-deep), var(--gold-deep)) bottom right / 1px 34px,
+    #fff;
+  background-repeat: no-repeat;
+  box-shadow: var(--v2-shadow);
+}
+.books-intro,
+.articles-intro,
+.lp-hero:has(.lp-center) { padding: 72px 0 88px; }
+.books-intro .lp-title,
+.articles-intro .lp-title,
+.lp-center .lp-title { font-size: clamp(2.4rem, 5vw, 3.6rem); }
+
+/* ---------- 2. 3D books: covers turn slightly, with a spine;
+   they face you when hovered ---------- */
+.book-art { perspective: 1100px; }
+.book-art .mini-cover,
+.book-art .mini-journal {
+  position: relative;
+  transform: rotateY(-22deg) rotateX(2deg);
+  transform-origin: 30% 50%;
+  transition: transform 0.6s cubic-bezier(0.2, 0.7, 0.2, 1);
+  box-shadow:
+    inset 6px 0 0 rgba(29, 27, 25, 0.12),
+    inset 8px 0 6px -4px rgba(255, 255, 255, 0.5),
+    22px 18px 30px -12px rgba(29, 27, 25, 0.45);
+}
+.book-art .mini-journal {
+  box-shadow:
+    inset 8px 0 0 #2c2824,
+    22px 18px 30px -12px rgba(29, 27, 25, 0.5);
+}
+.book-row:hover .book-art .mini-cover,
+.book-row:hover .book-art .mini-journal { transform: rotateY(-4deg); }
+
+/* ---------- 3. words band: the article themes drift slowly ---------- */
+.v2-band {
+  overflow: hidden;
+  padding: 26px 0;
+  background: var(--bg-warm);
+  border-block: 1px solid var(--line);
+}
+.v2-band-track {
+  display: flex;
+  width: max-content;
+  animation: v2-drift 48s linear infinite;
+}
+.v2-band-track span {
+  display: inline-flex;
+  align-items: center;
+  gap: 36px;
+  padding-right: 36px;
+  white-space: nowrap;
+  font: italic 400 clamp(1.4rem, 2.6vw, 2.1rem)/1 var(--font-serif);
+  color: var(--ink);
+}
+.v2-band-track span:nth-child(even) {
+  color: transparent;
+  -webkit-text-stroke: 1px var(--cover-accent);
+}
+.v2-band-track span::after {
+  content: "";
+  width: 10px;
+  height: 10px;
+  background: var(--gold-deep);
+  transform: rotate(45deg);
+}
+.v2-band:hover .v2-band-track { animation-play-state: paused; }
+@keyframes v2-drift { to { transform: translateX(-50%); } }
+
+/* ---------- 4. featured reads as warm cards that lift ---------- */
+.v2-reads-list li {
+  position: relative;
+  gap: 18px;
+  padding: 30px 28px 28px;
+  border: 0;
+  border-radius: 10px;
+  background: var(--bg-warm);
+  transition: transform 0.35s ease, box-shadow 0.35s ease, background 0.35s ease;
+}
+.v2-reads-list li::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 28px;
+  right: 28px;
+  height: 2px;
+  background: var(--gold-deep);
+  transform: scaleX(0.18);
+  transform-origin: 0 50%;
+  transition: transform 0.45s ease;
+}
+.v2-reads-list li:hover {
+  transform: translateY(-6px);
+  background: #fff;
+  box-shadow: var(--v2-shadow), 0 0 0 1px var(--line);
+}
+.v2-reads-list li:hover::before { transform: scaleX(1); }
+.v2-reads-list .text-link { font-size: 1.2rem; }
+.v2-reads-list .read-tag { order: -1; color: var(--cover-accent); }
+
+/* ---------- 5. the letter as airmail: a gold-striped edge ---------- */
+.letter-inner,
+.articles-subscribe .container {
+  border: 8px solid transparent;
+  background:
+    linear-gradient(#fff, #fff) padding-box,
+    repeating-linear-gradient(135deg,
+      var(--gold) 0 14px, #fff 14px 22px,
+      var(--cover-accent) 22px 36px, #fff 36px 44px) border-box;
+}
+.letter-inner::after,
+.articles-subscribe .container::after { inset: 10px; }
+.letter-icon { top: -50px; }
+
+/* ---------- 6. buttons: a soft shine crosses on hover ---------- */
+main .btn,
+main section:not(.hero) .signup button,
+.af-submit {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+}
+main .btn::after,
+main section:not(.hero) .signup button::after,
+.af-submit::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(110deg, transparent 30%, rgba(255, 255, 255, 0.55) 50%, transparent 70%);
+  transform: translateX(-120%);
+  transition: transform 0.7s ease;
+}
+main .btn:hover::after,
+main section:not(.hero) .signup button:hover::after,
+.af-submit:hover::after { transform: translateX(120%); }
+
+/* ---------- 7. 90-Day homepage: layered frames behind the text ---------- */
+.v2-offer-body {
+  position: relative;
+  padding: 44px 44px 40px;
+  border: 0;
+  border-radius: 10px;
+  background: #fff;
+  box-shadow: var(--v2-shadow);
+}
+.v2-offer-body::before,
+.v2-offer-body::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border: 1px solid var(--v2-frame);
+  border-radius: 10px;
+  transform: translate(16px, 16px);
+}
+.v2-offer-body::after { transform: translate(32px, 32px); opacity: 0.55; }
+.v2-offer-grid { position: relative; z-index: 0; }
+
+/* ---------- 8. gentle reveal on scroll (set by js/reveal.js) ---------- */
+.v2-reveal {
+  opacity: 0;
+  transform: translateY(22px);
+  transition: opacity 0.9s ease, transform 0.9s cubic-bezier(0.2, 0.7, 0.2, 1);
+  transition-delay: var(--v2-delay, 0s);
+}
+.v2-reveal.is-in { opacity: 1; transform: none; }
+
+@media (max-width: 860px) {
+  .books-intro .container,
+  .articles-intro .container,
+  .lp-hero .lp-center { margin-inline: 16px; width: auto; padding: 48px 22px 44px; }
+  .v2-reads-list { gap: 16px; }
+  .v2-reads-list li { padding: 26px 22px; }
+  .v2-offer-body { padding: 32px 24px; margin-right: 24px; }
+  .v2-offer-body::after { display: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .v2-band-track { animation: none; }
+  .v2-reveal { opacity: 1; transform: none; transition: none; }
+  .book-art .mini-cover, .book-art .mini-journal, .v2-reads-list li,
+  main .btn::after { transition: none; }
+}

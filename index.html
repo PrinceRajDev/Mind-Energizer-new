@@ -113,11 +113,17 @@
       </div>
     </section>
 
-    <!-- ============ 02 · MEET MANPREET ============ -->
-    <section class="intro" id="about" aria-labelledby="intro-title">
-      <div class="intro-grid">
-        <div class="intro-col intro-about">
-          <h2 id="intro-title" class="intro-title">Hi, I'm Manpreet Kaur.</h2>
+    <!-- ============ 02 · MEET MANPREET  ============ -->
+    <section class="v2-meet" id="about" aria-labelledby="intro-title">
+      <div class="container v2-meet-grid">
+        <!-- PHOTO PENDING: Manpreet's official photograph -->
+        <figure class="v2-photo">
+          <div class="photo-placeholder" role="img" aria-label="Photograph of Manpreet Kaur (to be added)">
+            Official photograph<br>to be supplied
+          </div>
+        </figure>
+        <div class="v2-meet-text">
+          <h2 id="intro-title" class="v2-h2">Hi, I'm Manpreet Kaur.</h2>
           <p>
             I'm an identity and transformation coach, author, and creator of the
             Mind Energizer® Method. My work brings together psychology, behaviour change
@@ -131,10 +137,10 @@
           </p>
           <p class="signature">Manpreet Kaur, Mind Energizer®</p>
         </div>
-
-        <div class="intro-col intro-reads">
-          <h3 class="reads-title">Featured reads:</h3>
-          <ul class="reads-list">
+      </div>
+      <div class="container v2-reads">
+        <h3 class="v2-reads-title">Featured reads:</h3>
+        <ul class="v2-reads-list">
             <li>
               <a class="text-link" href="articles/">The Founder Who Can Handle Everything — Except Switching Off</a>
               <span class="read-tag">Entrepreneur Psychology</span>
@@ -148,9 +154,11 @@
               <span class="read-tag">Growth &amp; Identity</span>
             </li>
           </ul>
-        </div>
       </div>
     </section>
+
+    <!-- the article themes drift slowly (decorative) -->
+    <div class="v2-band" aria-hidden="true"><div class="v2-band-track"><span>Entrepreneur Psychology</span><span>Identity &amp; Behaviour</span><span>Growth &amp; Identity</span><span>Mind Energizer®</span><span>Entrepreneur Psychology</span><span>Identity &amp; Behaviour</span><span>Growth &amp; Identity</span><span>Mind Energizer®</span><span>Entrepreneur Psychology</span><span>Identity &amp; Behaviour</span><span>Growth &amp; Identity</span><span>Mind Energizer®</span><span>Entrepreneur Psychology</span><span>Identity &amp; Behaviour</span><span>Growth &amp; Identity</span><span>Mind Energizer®</span></div></div>
 
     <!-- ============ 03 · THE IDENTITY CHEAT CODE (free) ============ -->
     <section class="course course-home" id="free-course" aria-labelledby="course-title">
@@ -268,26 +276,18 @@
     </section>
 
     <!-- ============ 05 · 90-DAY IDENTITY BREAKTHROUGH (paid) ============ -->
-    <section class="offer" id="coaching" aria-labelledby="offer-title">
-      <div class="container offer-grid">
-        <div class="offer-visual" aria-hidden="true">
-          <span class="blob blob-1"></span>
-          <span class="blob blob-2"></span>
-          <span class="blob blob-3"></span>
-          <div class="offer-card">
-            <span class="offer-card-num">90</span>
-            <span class="offer-card-label">Day Identity<br>Breakthrough™</span>
-            <span class="offer-card-rule"></span>
-          </div>
-        </div>
-
-        <div class="offer-text">
+    <section class="v2-offer" id="coaching" aria-labelledby="offer-title">
+      <div class="container v2-offer-grid">
+        <div class="v2-offer-head">
           <p class="eyebrow eyebrow-left">Personalised coaching for established entrepreneurs</p>
-          <h2 id="offer-title" class="section-title">Become the entrepreneur your next level requires.</h2>
-          <p class="offer-sub">
+          <h2 id="offer-title" class="v2-offer-title">Become the entrepreneur your next level requires.</h2>
+          <p class="v2-offer-sub">
             A 90-day personalised behaviour-change and identity-embodiment experience
             for established entrepreneurs.
           </p>
+          <a class="btn" href="90-day-identity-breakthrough/">Explore the 90-Day Identity Breakthrough™&nbsp;→</a>
+        </div>
+        <div class="v2-offer-body">
           <p>
             You've built your business. But perhaps you're still overthinking decisions,
             hesitating before bigger moves, or carrying responsibilities that make growth
@@ -302,7 +302,6 @@
             The aim? To build the behaviours and way of operating that support the next
             level you're working towards.
           </p>
-          <a class="btn" href="90-day-identity-breakthrough/">Explore the 90-Day Identity Breakthrough™&nbsp;→</a>
         </div>
       </div>
     </section>
@@ -347,9 +346,19 @@
     <div class="container">
       <p class="footer-logo">Manpreet Kaur</p>
       <p class="footer-brand">Mind Energizer®</p>
+      <nav class="v2-footer-nav" aria-label="Footer">
+        <ul>
+          <li><a href="books/">Books</a></li>
+          <li><a href="work-with-me/">Work with me</a></li>
+          <li><a href="90-day-identity-breakthrough/">Coaching</a></li>
+          <li><a href="identity-cheat-code/">Free Course</a></li>
+          <li><a href="articles/">The Letter</a></li>
+        </ul>
+      </nav>
     </div>
   </footer>
   <script src="js/menu.js" defer></script>
   <script src="js/forms.js" defer></script>
+  <script src="js/reveal.js" defer></script>
 </body>
 </html>
