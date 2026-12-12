@@ -2573,6 +2573,7 @@ main section:not(.hero) .signup input:focus-visible {
 .v2-offer-head { position: relative; }
 .v2-offer-head::before,
 .lp-cta .container::before {
+  display: none;
   content: "90" / "";
   position: absolute;
   z-index: 0;
