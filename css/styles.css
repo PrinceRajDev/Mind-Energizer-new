@@ -1377,12 +1377,14 @@ a[aria-disabled="true"] {
    ========================================================= */
 
 .boxes {
-  --rose: #D9C5BD;
-  --burgundy: #800020;
-  --burgundy-deep: #5e0018;
+  /* matched to the rest of the page: site beige, gold and ink only */
+  --rose: var(--bg-warm);
+  --burgundy: var(--cover-accent);
+  --burgundy-deep: var(--cover-accent);
   position: relative;
   padding: 92px 0 100px;
-  background: var(--rose);
+  background: var(--bg-warm);
+  border-top: 1px solid var(--line);
   text-align: center;
 }
 
@@ -1398,14 +1400,14 @@ a[aria-disabled="true"] {
   font-size: 0.88rem;
   letter-spacing: 0.34em;
   text-transform: uppercase;
-  color: #8a4f42;
+  color: var(--cover-accent);
 }
 .boxes-kicker::before,
 .boxes-kicker::after {
   content: "";
   width: clamp(40px, 12vw, 150px);
   height: 1px;
-  background: rgba(138, 90, 76, 0.45);
+  background: rgba(184, 135, 42, 0.45);
 }
 
 .boxes-title {
@@ -1474,10 +1476,10 @@ a[aria-disabled="true"] {
 .hcard[aria-disabled="true"] { pointer-events: auto; cursor: default; }
 
 /* existing card colours, flat */
-.hcard-book          { --card-bg: #f6efe6; }
+.hcard-book          { --card-bg: #fff; }
 .hcard-journal       { --card-bg: #cf916a; }
 .hcard-courses       { --card-bg: #f4c75a; }
-.hcard-entrepreneurs { --card-bg: #faf8f4; }
+.hcard-entrepreneurs { --card-bg: #fff; }
 .hcard-women         { --card-bg: #b8872a; --card-ink: #fff; }
 
 /* same-height visual area on every card so the titles line up */
