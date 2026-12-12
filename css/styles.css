@@ -3155,10 +3155,9 @@ main section:not(.hero) .signup button:hover::after,
   color: var(--ink-soft);
 }
 
-/* the sign-up card: stays in view, with a 14-day strip on top */
+/* the sign-up card: fixed in place, with a 14-day strip on top */
 .course-page .course-card {
-  position: sticky;
-  top: 32px;
+  position: relative;
   padding: 40px 40px 36px;
   border: 1px solid var(--line);
   border-top: 3px solid var(--gold-deep);
@@ -3184,5 +3183,5 @@ main section:not(.hero) .signup button:hover::after,
 @media (max-width: 860px) {
   .course-page { padding: 56px 0 72px; }
   .course-page .course-grid { grid-template-columns: 1fr; gap: 48px; }
-  .course-page .course-card { position: static; padding: 32px 22px 28px; }
+  .course-page .course-card { padding: 32px 22px 28px; }
 }
