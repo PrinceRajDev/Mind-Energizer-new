@@ -15,16 +15,17 @@
 
   --gold: #f4c75a;
   --gold-hover: #ebb93f;
-  --gold-deep: #d9a92f;
-  /* button colour: soft yellow to pink to magenta (client reference) */
-  --accent-grad: linear-gradient(120deg, #fdd964 0%, #f07aa0 22%, #df45a3 48%, #d63ea6 100%);
-  --accent-grad-hover: linear-gradient(120deg, #f6c94a 0%, #e5658f 22%, #cc3590 48%, #c02f93 100%);
+  --gold-deep: #d6639b; /* rose accent: lines, diamond, markers */
+  /* button colour: pink to magenta (client reference, soft version) */
+  --accent-grad: linear-gradient(120deg, #f06ba8 0%, #df45a3 50%, #c9349a 100%);
+  --accent-grad-hover: linear-gradient(120deg, #e45a99 0%, #cf3794 50%, #b4288a 100%);
   --accent-blue: #df45a3;
   --accent-mint: #f7a6c9;
 
   --cover: #fbf8f1;
   --cover-ink: #1d1b19;
-  --cover-accent: #b8872a;
+  --cover-accent: #b8487e; /* deep rose: small labels and numbers */
+  --book-gold: #b8872a; /* the book cover artwork keeps its gold lettering */
 
   --font-sans: "Jost", "Segoe UI", system-ui, sans-serif;
   --font-serif: "Libre Baskerville", Georgia, "Times New Roman", serif;
@@ -238,7 +239,7 @@ a { color: inherit; text-decoration: none; }
   font-size: 1.85rem;   /* "of Identity" must fit the 176px inside the 220px cover */
   line-height: 1.12;
   white-space: nowrap;
-  color: var(--cover-accent);
+  color: var(--book-gold);
 }
 
 .cover-rule {
@@ -780,7 +781,7 @@ a { color: inherit; text-decoration: none; }
   font-weight: 700;
   font-size: clamp(0.62rem, 1vw, 0.8rem);
   line-height: 1.15;
-  color: var(--cover-accent);
+  color: var(--book-gold);
 }
 .mini-author {
   font-family: var(--font-sans);
@@ -823,7 +824,7 @@ a { color: inherit; text-decoration: none; }
 }
 .art-courses       { background: var(--accent-grad); color: #fff; }
 .art-entrepreneurs { background: #f7f4ef; color: var(--ink); }
-.art-women         { background: #b8872a; color: #fff; }
+.art-women         { background: #c56b98; color: #fff; }
 
 .footer-logo {
   margin: 0;
@@ -1413,7 +1414,7 @@ a[aria-disabled="true"] {
   content: "";
   width: clamp(40px, 12vw, 150px);
   height: 1px;
-  background: rgba(184, 135, 42, 0.45);
+  background: rgba(184, 72, 126, 0.45);
 }
 
 .boxes-title {
@@ -1486,7 +1487,7 @@ a[aria-disabled="true"] {
 .hcard-journal       { --card-bg: #cf916a; }
 .hcard-courses       { --card-bg: var(--accent-grad); --card-ink: #fff; }
 .hcard-entrepreneurs { --card-bg: #fff; }
-.hcard-women         { --card-bg: #b8872a; --card-ink: #fff; }
+.hcard-women         { --card-bg: #c56b98; --card-ink: #fff; }
 
 /* same-height visual area on every card so the titles line up */
 .hcard-visual {
@@ -1570,14 +1571,14 @@ a[aria-disabled="true"] {
   content: "";
   position: absolute;
   inset: 8px;
-  border: 1px solid var(--frame, rgba(184, 135, 42, 0.32));
+  border: 1px solid var(--frame, rgba(184, 72, 126, 0.32));
   border-radius: 6px;
   pointer-events: none;
   transition: border-color 0.25s ease;
 }
 .hcard-journal,
 .hcard-women { --frame: rgba(255, 255, 255, 0.45); }
-.hcard:hover::after { border-color: var(--frame-hover, rgba(184, 135, 42, 0.6)); }
+.hcard:hover::after { border-color: var(--frame-hover, rgba(184, 72, 126, 0.6)); }
 .hcard-journal:hover,
 .hcard-women:hover { --frame-hover: rgba(255, 255, 255, 0.75); }
 
@@ -1942,11 +1943,11 @@ a[aria-disabled="true"] {
   text-align: left;
   transition: border-color 0.2s ease, box-shadow 0.2s ease;
 }
-.course-home .signup-stacked input:hover { border-color: #c9b88f; }
+.course-home .signup-stacked input:hover { border-color: #e3a9c6; }
 .course-home .signup-stacked input:focus-visible {
   outline: none;
   border-color: var(--gold-deep);
-  box-shadow: 0 0 0 3px rgba(217, 169, 47, 0.25);
+  box-shadow: 0 0 0 3px rgba(214, 99, 155, 0.25);
 }
 .course-home .signup-stacked button {
   height: 56px;
@@ -2011,7 +2012,7 @@ a[aria-disabled="true"] {
 .course-home .cc-figure + .cc-figure {
   margin-left: 32px;
   padding-left: 32px;
-  border-left: 1px solid rgba(185, 135, 42, 0.5);
+  border-left: 1px solid rgba(184, 72, 126, 0.5);
 }
 .cc-num {
   font-family: var(--font-serif);
@@ -2262,13 +2263,13 @@ a[aria-disabled="true"] {
 .af-field input::placeholder,
 .af-field textarea::placeholder { color: #a8a196; }
 .af-field input:hover,
-.af-field textarea:hover { border-color: #c9b88f; }
+.af-field textarea:hover { border-color: #e3a9c6; }
 .af-field input:focus-visible,
 .af-field textarea:focus-visible {
   outline: none;
   background: #fff;
   border-color: var(--gold-deep);
-  box-shadow: 0 0 0 3px rgba(217, 169, 47, 0.22);
+  box-shadow: 0 0 0 3px rgba(214, 99, 155, 0.22);
 }
 .af-pending textarea { border-style: dashed; }
 .af-tag {
@@ -2358,10 +2359,10 @@ a[aria-disabled="true"] {
    ========================================================= */
 
 :root {
-  --v2-frame: rgba(184, 135, 42, 0.34);
+  --v2-frame: rgba(184, 72, 126, 0.34);
   --v2-radius: 4px;
   --v2-shadow: 0 1px 1px rgba(29, 27, 25, 0.04), 0 22px 44px -30px rgba(29, 27, 25, 0.5);
-  --v2-ornament: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 10'%3E%3Cpath d='M0 5h24M40 5h24' stroke='%23d9a92f' stroke-width='1'/%3E%3Cpath d='M32 1.5l3.5 3.5L32 8.5 28.5 5z' fill='%23d9a92f'/%3E%3C/svg%3E");
+  --v2-ornament: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 10'%3E%3Cpath d='M0 5h24M40 5h24' stroke='%23d6639b' stroke-width='1'/%3E%3Cpath d='M32 1.5l3.5 3.5L32 8.5 28.5 5z' fill='%23d6639b'/%3E%3C/svg%3E");
 }
 
 /* ---------- reading line: fills left to right as the page scrolls ---------- */
@@ -2407,7 +2408,7 @@ main section:not(.hero) .signup button { height: 54px; border-radius: var(--v2-r
 main section:not(.hero) .signup input:focus-visible {
   outline: none;
   border-color: var(--gold-deep);
-  box-shadow: 0 0 0 3px rgba(217, 169, 47, 0.25);
+  box-shadow: 0 0 0 3px rgba(214, 99, 155, 0.25);
 }
 
 /* ---------- the inset frame, on every image area ---------- */
@@ -2444,7 +2445,7 @@ main section:not(.hero) .signup input:focus-visible {
 }
 
 .placeholder {
-  border: 1px dashed rgba(184, 135, 42, 0.45);
+  border: 1px dashed rgba(184, 72, 126, 0.45);
   border-radius: var(--v2-radius);
   background: #fbf9f5;
   font-style: italic;
@@ -2585,7 +2586,7 @@ main section:not(.hero) .signup input:focus-visible {
   z-index: 0;
   font: 400 clamp(12rem, 22vw, 19rem)/0.8 var(--font-serif);
   color: transparent;
-  -webkit-text-stroke: 1.5px rgba(184, 135, 42, 0.42);
+  -webkit-text-stroke: 1.5px rgba(184, 72, 126, 0.42);
   pointer-events: none;
   user-select: none;
 }
@@ -3116,7 +3117,7 @@ main section:not(.hero) .signup button:hover::after,
 .course-facts { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 16px; }
 .course-facts span {
   padding: 7px 16px;
-  border: 1px solid #e2d3b0;
+  border: 1px solid #ebc3d6;
   border-radius: 999px;
   background: #fff;
   font-size: 0.95rem;
@@ -3141,10 +3142,10 @@ main section:not(.hero) .signup button:hover::after,
   width: 30px;
   height: 30px;
   background:
-    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M5.5 10.5l3 3 6-6.5' fill='none' stroke='%23b8872a' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E")
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M5.5 10.5l3 3 6-6.5' fill='none' stroke='%23b8487e' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E")
     center / 20px no-repeat,
     #fff;
-  box-shadow: inset 0 0 0 1px #e2d3b0;
+  box-shadow: inset 0 0 0 1px #ebc3d6;
 }
 .course-page .checklist strong {
   display: block;
