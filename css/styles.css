@@ -3193,3 +3193,13 @@ main section:not(.hero) .signup button:hover::after,
   .course-page .course-grid { grid-template-columns: 1fr; gap: 48px; }
   .course-page .course-card { padding: 32px 22px 28px; }
 }
+
+/* Letter page: the row's content slides a little to the right on hover */
+.article-item > * {
+  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.article-item:hover > * { transform: translateX(10px); }
+.article-item:hover .text-link { transform: translateX(16px); }
+@media (prefers-reduced-motion: reduce) {
+  .article-item > *, .article-item:hover > * { transition: none; transform: none; }
+}
