@@ -22,7 +22,7 @@
   <script>document.documentElement.classList.add("js")</script>
   <link rel="stylesheet" href="css/styles.css">
 </head>
-<body>
+<body class="rd">
   <a class="skip-link" href="#main">Skip to content</a>
 
   <!-- ============ HEADER ============ -->
@@ -121,6 +121,8 @@
           <div class="photo-placeholder" role="img" aria-label="Photograph of Manpreet Kaur (to be added)">
             Official photograph<br>to be supplied
           </div>
+          <span class="rd-chip rd-chip-a" aria-hidden="true">Identity &amp; transformation coach</span>
+          <span class="rd-chip rd-chip-b" aria-hidden="true">Amazon #1 bestselling author</span>
         </figure>
         <div class="v2-meet-text">
           <h2 id="intro-title" class="v2-h2">Hi, I'm Manpreet Kaur.</h2>
@@ -157,8 +159,10 @@
       </div>
     </section>
 
-    <!-- the article themes drift slowly (decorative) -->
-    <div class="v2-band" aria-hidden="true"><div class="v2-band-track"><span>Entrepreneur Psychology</span><span>Identity &amp; Behaviour</span><span>Growth &amp; Identity</span><span>Mind Energizer®</span><span>Entrepreneur Psychology</span><span>Identity &amp; Behaviour</span><span>Growth &amp; Identity</span><span>Mind Energizer®</span><span>Entrepreneur Psychology</span><span>Identity &amp; Behaviour</span><span>Growth &amp; Identity</span><span>Mind Energizer®</span><span>Entrepreneur Psychology</span><span>Identity &amp; Behaviour</span><span>Growth &amp; Identity</span><span>Mind Energizer®</span></div></div>
+    <!-- the article themes as one quiet line (decorative) -->
+    <div class="rd-themes" aria-hidden="true">
+      <span>Entrepreneur Psychology</span><span>Identity &amp; Behaviour</span><span>Growth &amp; Identity</span><span>Mind Energizer®</span>
+    </div>
 
     <!-- ============ 03 · THE IDENTITY CHEAT CODE (free) ============ -->
     <section class="course course-home" id="free-course" aria-labelledby="course-title">
@@ -317,7 +321,7 @@
 
     <!-- ============ 06 · THE MIND ENERGIZER® LETTER ============ -->
     <section class="letter" id="letter" aria-labelledby="letter-title">
-      <div class="container letter-inner">
+      <div class="container letter-inner rd-letter">
         <span class="letter-icon" aria-hidden="true">
           <svg viewBox="0 0 48 36" width="48" height="36">
             <rect x="1.5" y="1.5" width="45" height="33" rx="2" fill="none" stroke="currentColor" stroke-width="2"/>
@@ -325,6 +329,7 @@
           </svg>
         </span>
 
+        <div class="rd-letter-text">
         <h2 id="letter-title" class="section-title">The Mind Energizer® Letter</h2>
 
         <p class="letter-desc">
@@ -332,7 +337,9 @@
           — exploring how we think, what shapes our behaviour and what becomes possible when
           we begin to see things differently.
         </p>
+        </div>
 
+        <div class="rd-letter-form">
         <p class="letter-cta-text">
           Enjoy ideas like these? Subscribe to The Mind Energizer® Letter for new articles,
           thoughtful perspectives and practical insights delivered to your inbox.
@@ -345,6 +352,7 @@
                  autocomplete="email" spellcheck="false" required>
           <button type="submit">Subscribe to the letter&nbsp;→</button>
         </form>
+        </div>
       </div>
     </section>
 

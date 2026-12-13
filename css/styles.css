@@ -3203,3 +3203,472 @@ main section:not(.hero) .signup button:hover::after,
 @media (prefers-reduced-motion: reduce) {
   .article-item > *, .article-item:hover > * { transition: none; transform: none; }
 }
+
+
+/* =========================================================
+   REDESIGN (Dec 2026), scoped to body.rd on every page.
+   The homepage hero is untouched: rules target sections after it.
+   Principles borrowed from the reference (not its look):
+   - a quiet italic line above each heading instead of tracked capitals
+   - pill-shaped calls to action, one clear action per section
+   - rhythm from alternating white / warm bands and one deep panel
+   - the photograph as the anchor of the "about" block, with small chips
+   - newsletter as a calm, open band rather than a boxed card
+   ========================================================= */
+
+.rd {
+  --rd-radius: 28px;
+  --rd-ink: #1d1b19;
+  --rd-rose: var(--cover-accent);
+  --rd-pad: clamp(80px, 9vw, 128px);
+}
+
+/* ---------- shared type ---------- */
+.rd main > section:not(.hero) .eyebrow,
+.rd .rd-kicker {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-weight: 400;
+  font-size: 1rem;
+  letter-spacing: 0;
+  text-transform: none;
+  color: var(--rd-rose);
+}
+.rd main > section:not(.hero) .section-title,
+.rd .v2-h2 {
+  font-family: var(--font-sans);
+  font-weight: 500;
+  letter-spacing: -0.02em;
+  line-height: 1.08;
+  text-wrap: balance;
+}
+
+/* pill buttons everywhere after the hero */
+.rd main > section:not(.hero) .btn,
+.rd main > section:not(.hero) .signup button {
+  border-radius: 999px;
+  padding-inline: 30px;
+}
+.rd main > section:not(.hero) .btn { padding-block: 17px; }
+
+/* ---------- 1 · Meet Manpreet ---------- */
+.rd .v2-meet { padding: var(--rd-pad) 0 calc(var(--rd-pad) - 16px); background: #fff; }
+.rd .v2-meet-grid {
+  grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+  gap: clamp(48px, 7vw, 112px);
+  align-items: center;
+}
+.rd .v2-photo { position: relative; justify-self: start; width: 100%; max-width: 440px; }
+.rd .v2-photo .photo-placeholder {
+  max-width: none;
+  aspect-ratio: 4 / 5;
+  border-radius: var(--rd-radius);
+  background: var(--bg-warm);
+  box-shadow: none;
+}
+.rd .v2-photo .photo-placeholder::after { border-radius: calc(var(--rd-radius) - 10px); }
+.rd-chip {
+  position: absolute;
+  padding: 11px 18px;
+  border-radius: 999px;
+  background: #fff;
+  font: 500 0.88rem/1.2 var(--font-sans);
+  color: var(--rd-ink);
+  box-shadow: 0 14px 30px -18px rgba(29, 27, 25, 0.45), 0 0 0 1px var(--line);
+  white-space: nowrap;
+}
+.rd-chip::before {
+  content: "";
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  margin-right: 10px;
+  border-radius: 50%;
+  background: var(--accent-grad);
+  vertical-align: 1px;
+}
+.rd-chip-a { top: 12%; right: -28px; }
+.rd-chip-b { bottom: 10%; left: -24px; }
+
+.rd .v2-h2 { font-size: clamp(2.4rem, 4.6vw, 3.6rem); margin: 0 0 28px; }
+.rd .v2-meet-text p:not(.signature) {
+  font-family: var(--font-serif);
+  font-size: 1.06rem;
+  line-height: 1.9;
+  color: var(--ink-soft);
+  max-width: 56ch;
+}
+.rd .v2-meet-text p:first-of-type {
+  font-family: var(--font-sans);
+  font-size: clamp(1.18rem, 1.6vw, 1.32rem);
+  line-height: 1.6;
+  color: var(--rd-ink);
+}
+
+/* featured reads: an open list, not boxes */
+.rd .v2-reads { margin-top: clamp(72px, 8vw, 112px); }
+.rd .v2-reads-title {
+  margin: 0 0 18px;
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-weight: 400;
+  font-size: 1rem;
+  letter-spacing: 0;
+  text-transform: none;
+  color: var(--rd-rose);
+}
+.rd .v2-reads-list {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0;
+  border-top: 1px solid var(--line);
+}
+.rd .v2-reads-list li {
+  padding: 28px 28px 30px 0;
+  border: 0;
+  background: none;
+}
+.rd .v2-reads-list li + li { padding-left: 28px; border-left: 1px solid var(--line); }
+.rd .v2-reads-list li::before { display: none; }
+.rd .v2-reads-list li:hover { background: none; }
+.rd .v2-reads-list .read-tag {
+  display: block;
+  margin-bottom: 12px;
+  font: 500 0.78rem/1.4 var(--font-sans);
+  letter-spacing: 0.04em;
+  color: var(--rd-rose);
+}
+.rd .v2-reads-list .text-link {
+  font-family: var(--font-serif);
+  font-size: 1.18rem;
+  line-height: 1.5;
+  transition: color 0.2s ease, background-size 0.3s ease;
+}
+.rd .v2-reads-list li:hover .text-link { color: var(--rd-rose); }
+
+/* ---------- themes line (static, replaces the moving band) ---------- */
+.rd-themes {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px 0;
+  padding: 26px 24px;
+  border-block: 1px solid var(--line);
+  background: #fff;
+  font: 400 1.05rem/1.4 var(--font-serif);
+  font-style: italic;
+  color: var(--ink-soft);
+}
+.rd-themes span { display: inline-flex; align-items: center; }
+.rd-themes span + span::before {
+  content: "";
+  width: 6px;
+  height: 6px;
+  margin: 0 22px;
+  background: var(--gold-deep);
+  transform: rotate(45deg);
+}
+
+/* ---------- 2 · Identity Cheat Code (free course) ---------- */
+.rd .course-home { padding: var(--rd-pad) 0; background: var(--bg-warm); }
+.rd .course-home .course-grid { gap: clamp(48px, 7vw, 104px); align-items: center; }
+.rd .course-home .course-title { font-size: clamp(2.4rem, 4.4vw, 3.5rem); }
+.rd .course-home .cc-list li { background: none; }
+.rd .course-home .course-card {
+  padding: clamp(36px, 4vw, 52px);
+  border: 0;
+  border-radius: var(--rd-radius);
+  background: #fff;
+  box-shadow: 0 40px 80px -56px rgba(29, 27, 25, 0.5);
+}
+.rd .course-home .course-card::before,
+.rd .course-home .course-card::after { display: none; }
+.rd .course-home .signup-stacked input {
+  height: 56px;
+  border-radius: 999px;
+  border: 1px solid var(--line);
+  text-align: left;
+  padding-inline: 24px;
+}
+.rd .course-home .signup-stacked button { height: 56px; border-radius: 999px; margin-top: 10px; }
+
+/* ---------- 3 · Five offers: an open shelf, no boxed cards ---------- */
+.rd .boxes { padding: var(--rd-pad) 0; background: #fff; border-top: 0; }
+.rd .boxes-kicker {
+  margin-bottom: 48px;
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-weight: 400;
+  font-size: 1.05rem;
+  letter-spacing: 0;
+  text-transform: none;
+  color: var(--rd-rose);
+}
+.rd .boxes-kicker::before,
+.rd .boxes-kicker::after { display: none; }
+.rd .hcards { gap: 0; align-items: stretch; }
+.rd .hcards > li + li { border-left: 1px solid var(--line); }
+.rd .hcard,
+.rd .hcard-courses,
+.rd .hcard-women,
+.rd .hcard-journal {
+  --card-bg: transparent;
+  --card-ink: var(--rd-ink);
+  padding: 8px 20px 4px;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+  transform: none;
+}
+.rd .hcard::after { display: none; }
+.rd .hcard:hover { transform: none; box-shadow: none; }
+.rd .hcard-visual {
+  width: 100%;
+  height: 190px;
+  border-radius: 22px;
+  background: var(--bg-warm);
+  display: grid;
+  place-items: center;
+  padding: 22px 0;
+  transition: background-color 0.3s ease;
+}
+.rd .hcard-journal .hcard-visual { background: #cf916a; }
+.rd .hcard-courses .hcard-visual { background: var(--accent-grad); color: #fff; }
+.rd .hcard-women .hcard-visual { background: #c56b98; color: #fff; }
+.rd .hcard-entrepreneurs .hcard-visual { color: var(--rd-ink); }
+.rd .hcard-visual svg { stroke: currentColor; }
+.rd .hcard-title {
+  margin-top: 22px;
+  font: 500 1.08rem/1.35 var(--font-sans);
+  color: var(--rd-ink);
+  text-align: center;
+}
+.rd .hcard-foot { padding-top: 14px; }
+.rd .hcard-go { border-color: var(--line); color: var(--rd-ink); }
+.rd .hcard:hover .hcard-go { background: var(--rd-ink); border-color: var(--rd-ink); color: #fff; }
+
+/* ---------- 4 · 90-Day coaching: the one deep panel ---------- */
+.rd .offer { padding: 0 0 var(--rd-pad); border: 0; background: #fff; }
+.rd .offer .offer-grid {
+  padding: clamp(48px, 6vw, 88px);
+  border-radius: calc(var(--rd-radius) + 8px);
+  background: var(--rd-ink);
+  color: #f3efe8;
+  gap: clamp(40px, 6vw, 88px);
+}
+.rd .offer .blob { background: rgba(255, 255, 255, 0.06); }
+.rd .offer .eyebrow { color: #f2a7c8 !important; }
+.rd .offer .section-title { color: #fff; font-size: clamp(2.2rem, 4vw, 3.3rem); }
+.rd .offer .offer-sub { color: #fff; }
+.rd .offer-text p:not(.eyebrow):not(.offer-sub) { color: rgba(243, 239, 232, 0.78); }
+.rd .offer-text p:last-of-type {
+  padding-left: 20px;
+  border-left: 2px solid var(--gold-deep);
+  font-family: var(--font-serif);
+  font-style: italic;
+  color: #fff !important;
+}
+.rd .offer .btn { margin-top: 20px; }
+
+/* ---------- 5 · The Letter: an open two-column band ---------- */
+.rd .letter { padding: var(--rd-pad) 0; background: var(--bg-warm); }
+.rd .letter-inner.rd-letter {
+  display: grid;
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+  gap: clamp(40px, 6vw, 96px);
+  align-items: center;
+  max-width: 1120px;
+  padding: 0;
+  border: 0;
+  background: none;
+  box-shadow: none;
+  text-align: left;
+}
+.rd .letter-inner.rd-letter::before,
+.rd .letter-inner.rd-letter::after { display: none; }
+.rd .rd-letter .letter-icon {
+  position: static;
+  grid-column: 1 / -1;
+  display: none;
+}
+.rd .rd-letter .section-title { margin: 0 0 22px; font-size: clamp(2.2rem, 4vw, 3.2rem); }
+.rd .rd-letter .letter-desc {
+  margin: 0;
+  max-width: 48ch;
+  font-family: var(--font-serif);
+  font-size: 1.06rem;
+  line-height: 1.9;
+  color: var(--ink-soft);
+}
+.rd .rd-letter-form {
+  padding: clamp(32px, 4vw, 48px);
+  border-radius: var(--rd-radius);
+  background: #fff;
+}
+.rd .rd-letter .letter-cta-text {
+  margin: 0 0 24px;
+  font-family: var(--font-serif);
+  font-size: 1rem;
+  line-height: 1.8;
+  color: var(--ink-soft);
+}
+.rd .rd-letter .signup { flex-direction: column; gap: 10px; max-width: none; margin: 0; }
+.rd .rd-letter .signup input {
+  height: 56px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  padding-inline: 24px;
+}
+.rd .rd-letter .signup button { height: 56px; }
+
+/* ---------- responsive ---------- */
+@media (max-width: 1024px) {
+  /* keeps the site's own 3-over-2 layout; only adds space between the rows */
+  .rd .hcards { row-gap: 40px; }
+  .rd-chip-a { right: -12px; }
+  .rd-chip-b { left: -12px; }
+}
+@media (max-width: 860px) {
+  .rd .v2-meet-grid { grid-template-columns: 1fr; }
+  .rd .v2-photo { justify-self: center; max-width: 380px; }
+  .rd .v2-reads-list { grid-template-columns: 1fr; }
+  .rd .v2-reads-list li,
+  .rd .v2-reads-list li + li { padding: 22px 0; border-left: 0; border-bottom: 1px solid var(--line); }
+  .rd .offer .offer-grid { grid-template-columns: 1fr; }
+  .rd .letter-inner.rd-letter { grid-template-columns: 1fr; }
+}
+@media (max-width: 640px) {
+  .rd .hcards { row-gap: 28px; }
+  .rd .hcards > li { border-left: 0 !important; }
+  .rd .hcard { padding-inline: 6px; }
+  .rd .hcard-visual { height: 150px; }
+  .rd .offer .offer-grid { margin-inline: -8px; padding: 40px 24px; border-radius: 24px; }
+  .rd-chip { font-size: 0.8rem; padding: 9px 14px; }
+  .rd-chip-a { right: 0; top: 6%; }
+  .rd-chip-b { left: 0; }
+  .rd-themes { flex-direction: column; align-items: center; }
+  .rd-themes span + span::before { display: none; }
+}
+
+/* fixes after review */
+.rd .offer .offer-card { color: var(--rd-ink); }
+.rd .offer .offer-card-label { color: var(--ink-soft); }
+@media (max-width: 860px) and (min-width: 641px) {
+  .rd .offer .offer-grid { width: calc(100% - 40px); }
+}
+
+/* =========================================================
+   INNER PAGES
+   Same language as the homepage preview: italic rose labels,
+   rounded art without inner frames, pill fields, one deep panel.
+   ========================================================= */
+
+/* labels that sit outside main > section (the homepage hero keeps its own) */
+.rd .eyebrow:not(.hero *),
+.rd .af-legend,
+.rd .reads-title {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-weight: 400;
+  font-size: 1rem;
+  letter-spacing: 0;
+  text-transform: none;
+  color: var(--rd-rose);
+}
+.rd .lp-title { font-weight: 500; letter-spacing: -0.02em; text-wrap: balance; }
+
+/* pill buttons and fields on every page */
+.rd main .btn,
+.rd main section:not(.hero) .signup button,
+.rd .af-submit { border-radius: 999px; padding-inline: 30px; }
+.rd main section:not(.hero) .signup input { border-radius: 999px; padding-inline: 22px; }
+
+/* artwork: rounded, no inner frame, no shelf shadow */
+.rd .book-art,
+.rd .program-art,
+.rd .tile-art,
+.rd .cover-placeholder,
+.rd .photo-placeholder {
+  border-radius: var(--rd-radius);
+  border: 0;
+  box-shadow: none;
+}
+.rd .book-art::after,
+.rd .program-art::after,
+.rd .tile-art::after,
+.rd .cover-placeholder::after,
+.rd .photo-placeholder::after,
+.rd .book-art::before,
+.rd .program-art::before,
+.rd .book-row .cover-placeholder::before { display: none; }
+.rd .book-art.art-book,
+.rd .cover-placeholder { background: var(--bg-warm); }
+.rd .book-row:nth-child(even) .book-art.art-book,
+.rd .book-row:nth-child(even) .cover-placeholder { background: #fff; }
+
+/* Books / Work with me rows */
+.rd .book-info .section-title { font-size: clamp(2rem, 3.4vw, 2.7rem); }
+.rd .placeholder { border-radius: 18px; }
+
+/* About: photo without the offset frame */
+.rd .about-page .photo-placeholder { background: #fff; }
+.rd .about-text .lp-title { font-size: clamp(2.6rem, 5vw, 3.8rem); }
+
+/* Letter page: tags in rose, subscribe as an open two-part band */
+.rd .article-item .read-tag {
+  font: 500 0.78rem/1.4 var(--font-sans);
+  letter-spacing: 0.04em;
+  color: var(--rd-rose);
+}
+.rd .articles-subscribe .container {
+  max-width: 640px;
+  padding: clamp(36px, 5vw, 56px);
+  border: 0;
+  border-radius: var(--rd-radius);
+  box-shadow: none;
+}
+.rd .articles-subscribe .container::before { display: none; }
+.rd .articles-subscribe .signup { flex-direction: column; gap: 10px; max-width: 420px; }
+.rd .articles-subscribe .signup input,
+.rd .articles-subscribe .signup button { height: 56px; width: 100%; border-radius: 999px; }
+
+/* Free Course page card */
+.rd .course-page .course-card {
+  border: 0;
+  border-radius: var(--rd-radius);
+  box-shadow: 0 40px 80px -56px rgba(29, 27, 25, 0.5);
+}
+.rd .course-page .course-card::before,
+.rd .course-page .course-card::after { display: none; }
+.rd .course-page .signup-stacked input { border-radius: 999px; height: 56px; }
+.rd .course-page .signup-stacked button { border-radius: 999px; height: 56px; }
+
+/* Coaching page: the closing call is the one deep panel */
+.rd .lp-cta { padding: 0 0 var(--rd-pad); background: #fff; border-top: 0; }
+.rd .lp-cta .container {
+  padding: clamp(56px, 7vw, 96px) 24px;
+  border-radius: calc(var(--rd-radius) + 8px);
+  background: var(--rd-ink);
+  color: #fff;
+}
+.rd .lp-cta .section-title,
+.rd .lp-cta h2 { color: #fff; }
+.rd .coach-story + .who { border-top: 0; }
+
+/* Apply form */
+.rd .af-panel {
+  border: 0;
+  border-radius: var(--rd-radius);
+  box-shadow: 0 40px 80px -56px rgba(29, 27, 25, 0.5);
+}
+.rd .af-panel::before { display: none; }
+.rd .af-legend::after { background: var(--line); }
+.rd .af-field input,
+.rd .af-field textarea { border-radius: 16px; }
+.rd .af-field input { border-radius: 999px; padding-inline: 22px; }
+
+@media (max-width: 640px) {
+  .rd .lp-cta .container { margin-inline: 16px; width: auto; }
+}
+.rd main .articles-subscribe .signup input { border-radius: 999px; }
