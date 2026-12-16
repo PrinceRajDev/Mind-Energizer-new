@@ -1,0 +1,15 @@
+// Cloudflare Workers Static Assets: serves this folder as a static site.
+// No Worker script ("main" is omitted), so asset requests are free and unlimited.
+{
+  "name": "mind-energizer-new",
+  "compatibility_date": "2026-12-16",
+  "assets": {
+    // the site's files live at the repository root; .assetsignore keeps
+    // config, private and development files out of the upload
+    "directory": "./",
+    // unknown paths get the nearest 404.html (the site's custom 404) with status 404
+    "not_found_handling": "404-page",
+    // /about -> /about/ (307), /about/ serves about/index.html
+    "html_handling": "auto-trailing-slash"
+  }
+}

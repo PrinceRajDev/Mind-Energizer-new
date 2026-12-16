@@ -3,4 +3,6 @@
 .claude/
 skills-lock.json
 .vercel/
+.wrangler/
+.dev.vars*
 _preview_*.html
