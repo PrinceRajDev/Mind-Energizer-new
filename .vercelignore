@@ -1,0 +1,7 @@
+# Files Vercel must not deploy.
+# These configure Cloudflare Workers hosting and are not part of the website.
+/wrangler.jsonc
+/_redirects
+/_headers
+/.assetsignore
+/.vercelignore

@@ -17,6 +17,7 @@ node_modules
 # platform and deployment configuration
 .assetsignore
 vercel.json
+.vercelignore
 wrangler.json
 wrangler.jsonc
 wrangler.toml
