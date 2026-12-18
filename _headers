@@ -1,6 +1,0 @@
-# Cloudflare Workers Static Assets headers
-# Testing environment: keep every page out of search engines (same as vercel.json).
-# Remove this rule, and the robots meta tags in the HTML, only at launch.
-
-/*
-  X-Robots-Tag: noindex, nofollow
